@@ -63,7 +63,7 @@ jobs:
           }
           trap cleanup EXIT
           docker run -d --name smoke -p 127.0.0.1:5000:5000 "devops-ci-app:$GITHUB_SHA"
-          curl --fail --silent --show-error --retry 12 --retry-connrefused --retry-delay 1 --max-time 2 http://127.0.0.1:5000/health > health.json
+          curl --fail --silent --show-error --retry 12 --retry-all-errors --retry-delay 1 --max-time 2 http://127.0.0.1:5000/health > health.json
           python3 -m json.tool health.json
           python3 -c 'import json; assert json.load(open("health.json", encoding="utf-8")) == {"status": "ok"}'
           docker exec smoke id
